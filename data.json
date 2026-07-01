@@ -1,0 +1,6 @@
+{
+    "name":"Raghav",
+    "age": 24,
+    "city": "Bangalore",
+    "skills": ["JavaScript", "NodeJS", "ReactJS"]   
+}

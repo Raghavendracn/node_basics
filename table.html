@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .input-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        input[type="number"] {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+            width: 200px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .table-container {
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .error {
+            color: #dc3545;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .success {
+            color: #28a745;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Multiplication Table Generator</h1>
+        
+        <div class="input-section">
+            <input type="number" id="numberInput" placeholder="Enter a number" min="1" max="100">
+            <button onclick="generateTable()">Generate Table</button>
+            <div id="message"></div>
+        </div>
+        
+        <div class="table-container">
+            <div id="tableOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        // Multiplication Table Generator JavaScript
+
+        function generateTable() {
+            // Get the input value
+            const numberInput = document.getElementById('numberInput');
+            const messageDiv = document.getElementById('message');
+            const tableOutput = document.getElementById('tableOutput');
+            
+            // Clear previous messages and table
+            messageDiv.innerHTML = '';
+            tableOutput.innerHTML = '';
+            
+            // Get and validate the input
+            const number = parseInt(numberInput.value);
+            
+            // Validation
+            if (!numberInput.value || isNaN(number)) {
+                showMessage('Please enter a valid number!', 'error');
+                return;
+            }
+            
+            if (number < 1 || number > 100) {
+                showMessage('Please enter a number between 1 and 100!', 'error');
+                return;
+            }
+            
+            // Show success message
+            showMessage(`Multiplication table for ${number} generated successfully!`, 'success');
+            
+            // Generate the multiplication table
+            createMultiplicationTable(number);
+        }
+
+        function createMultiplicationTable(number) {
+            const tableOutput = document.getElementById('tableOutput');
+            
+            // Create table element
+            const table = document.createElement('table');
+            
+            // Create table header
+            const headerRow = document.createElement('tr');
+            const th = document.createElement('th');
+            th.textContent = `Multiplication Table of ${number}`;
+            headerRow.appendChild(th);
+            table.appendChild(headerRow);
+            
+            // Generate table rows (1 to 10)
+            for (let i = 1; i <= 10; i++) {
+                const row = document.createElement('tr');
+                
+                // Single column with complete expression
+                const cell = document.createElement('td');
+                cell.textContent = `${number} x ${i} = ${number * i}`;
+                row.appendChild(cell);
+                
+                table.appendChild(row);
+            }
+            
+            // Add the table to the output div
+            tableOutput.appendChild(table);
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = type;
+        }
+
+        // Allow Enter key to trigger table generation
+        document.addEventListener('DOMContentLoaded', function() {
+            const numberInput = document.getElementById('numberInput');
+            
+            numberInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    generateTable();
+                }
+            });
+            
+            // Focus on input field when page loads
+            numberInput.focus();
+        });
+    </script>
+</body>
+</html>
